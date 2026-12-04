@@ -43,7 +43,7 @@ namespace Infrastructure.Repository
 
         public async Task UpdateOrderStatusAsync(int orderId, string status)
         {
-            var order = await _dbContext.Orders.FindAsync();
+            var order = await _dbContext.Orders.FindAsync(orderId);
             if (order != null)
             {
                 order.Status = status;
